@@ -1,0 +1,23 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.15"]
+build-backend = "uv_build"
+
+[project]
+name = "modular-auth-core"
+version = "0.4.0"
+description = "Authentication, OAuth clients, revocable sessions and role permissions"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "modular-storage-core>=0.4,<0.5",
+    "PyJWT>=2.10.1,<3",
+    "argon2-cffi>=23.1,<26",
+    "Authlib>=1.6.5,<2",
+    "httpx>=0.28,<1"
+]
+
+[project.urls]
+Repository = "https://github.com/bardouei/Python-architecture-modular"
+
+[tool.uv.build-backend]
+module-name = "auth_core"

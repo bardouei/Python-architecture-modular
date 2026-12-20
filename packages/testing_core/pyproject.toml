@@ -1,0 +1,26 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.15"]
+build-backend = "uv_build"
+
+[project]
+name = "modular-testing-core"
+version = "0.4.0"
+description = "Reusable test doubles, factories and isolated integration fixtures"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "modular-app-dependencies>=0.4,<0.5",
+    "modular-storage-core>=0.4,<0.5",
+    "modular-network-core>=0.4,<0.5",
+    "modular-domain-core>=0.4,<0.5",
+    "httpx>=0.28,<1",
+    "pytest>=8.3,<10",
+    "pytest-asyncio>=1,<2",
+    "asgi-lifespan>=2,<3"
+]
+
+[project.urls]
+Repository = "https://github.com/bardouei/Python-architecture-modular"
+
+[tool.uv.build-backend]
+module-name = "testing_core"

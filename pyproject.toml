@@ -1,0 +1,64 @@
+[tool.uv.workspace]
+members = ["packages/*", "services/floor_catalog"]
+
+[tool.uv.sources]
+modular-security-core = { workspace = true }
+modular-task-core = { workspace = true }
+modular-event-core = { workspace = true }
+modular-observability-core = { workspace = true }
+modular-notification-core = { workspace = true }
+modular-file-core = { workspace = true }
+modular-payment-core = { workspace = true }
+modular-search-core = { workspace = true }
+modular-tenant-core = { workspace = true }
+modular-realtime-core = { workspace = true }
+modular-data-core = { workspace = true }
+modular-ml-core = { workspace = true }
+modular-vision-core = { workspace = true }
+modular-vector-core = { workspace = true }
+modular-ai-core = { workspace = true }
+modular-testing-core = { workspace = true }
+modular-api-core = { workspace = true }
+modular-auth-core = { workspace = true }
+modular-base-core = { workspace = true }
+modular-domain-core = { workspace = true }
+modular-storage-core = { workspace = true }
+modular-network-core = { workspace = true }
+modular-app-dependencies = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10", "pytest-asyncio>=1,<2", "pytest-cov>=6,<9",
+    "ruff>=0.12,<1", "mypy>=1.15,<2", "alembic>=1.14,<2",
+    "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "uv==0.14.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib --strict-markers -ra"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["packages", "services", "tests"]
+markers = ["integration: isolated PostgreSQL or Redis instance required"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "ASYNC"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["packages/*/src", "services/*/src", "examples", "scripts"]
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["botocore.*", "authlib.*"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+concurrency = ["thread", "greenlet"]
+
+[tool.coverage.report]
+precision = 2

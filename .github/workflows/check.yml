@@ -1,0 +1,46 @@
+name: Python packages
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: modular_test
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: modular_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U modular_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      MODULAR_TEST_POSTGRES: postgresql://modular_test:local_ci_only@localhost:5432/modular_test
+      CATALOG_TEST_POSTGRES_ADMIN: postgresql://modular_test:local_ci_only@localhost:5432/modular_test
+      MODULAR_TEST_REDIS: redis://localhost:6379/0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv==0.14.0
+      - run: ./scripts/check.sh -q
+      - run: ./scripts/build.sh
+      - run: |
+          uv venv .wheel-test
+          uv pip install --python .wheel-test/bin/python dist/*.whl
+          .wheel-test/bin/python -I scripts/verify_install.py
+      - run: |
+          uv venv .service-test
+          .service-test/bin/python scripts/install.py --wheels floor_catalog
+          .service-test/bin/floor-catalog smoke

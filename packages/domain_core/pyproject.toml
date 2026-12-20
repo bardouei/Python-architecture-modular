@@ -1,0 +1,17 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.15"]
+build-backend = "uv_build"
+
+[project]
+name = "modular-domain-core"
+version = "0.4.0"
+description = "Portable entities, value types and repository contracts"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/bardouei/Python-architecture-modular"
+
+[tool.uv.build-backend]
+module-name = "domain_core"

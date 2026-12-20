@@ -1,0 +1,22 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.15"]
+build-backend = "uv_build"
+
+[project]
+name = "modular-api-core"
+version = "0.4.0"
+description = "FastAPI application factory, API contracts and request middleware"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "modular-base-core>=0.4,<0.5",
+    "modular-auth-core>=0.4,<0.5",
+    "fastapi>=0.115,<1",
+    "pydantic>=2.10,<3"
+]
+
+[project.urls]
+Repository = "https://github.com/bardouei/Python-architecture-modular"
+
+[tool.uv.build-backend]
+module-name = "api_core"

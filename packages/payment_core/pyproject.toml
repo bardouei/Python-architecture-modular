@@ -1,0 +1,24 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.15"]
+build-backend = "uv_build"
+
+[project]
+name = "modular-payment-core"
+version = "0.4.0"
+description = "Hosted checkout, payment and subscription reconciliation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "modular-storage-core>=0.4,<0.5",
+    "SQLAlchemy[asyncio]>=2.0.38,<2.1"
+]
+
+[project.optional-dependencies]
+stripe = ["stripe>=17.2,<18"]
+
+
+[project.urls]
+Repository = "https://github.com/bardouei/Python-architecture-modular"
+
+[tool.uv.build-backend]
+module-name = "payment_core"

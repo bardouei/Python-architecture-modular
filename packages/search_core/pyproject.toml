@@ -1,0 +1,19 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.15"]
+build-backend = "uv_build"
+
+[project]
+name = "modular-search-core"
+version = "0.4.0"
+description = "Tenant-specific full-text retrieval with local BM25 and Elasticsearch"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "modular-network-core>=0.4,<0.5"
+]
+
+[project.urls]
+Repository = "https://github.com/bardouei/Python-architecture-modular"
+
+[tool.uv.build-backend]
+module-name = "search_core"

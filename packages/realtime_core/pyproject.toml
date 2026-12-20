@@ -1,0 +1,21 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.15"]
+build-backend = "uv_build"
+
+[project]
+name = "modular-realtime-core"
+version = "0.4.0"
+description = "Authorized WebSocket rooms, fan-out and local presence"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "modular-event-core>=0.4,<0.5",
+    "starlette>=0.46,<2",
+    "modular-auth-core>=0.4,<0.5"
+]
+
+[project.urls]
+Repository = "https://github.com/bardouei/Python-architecture-modular"
+
+[tool.uv.build-backend]
+module-name = "realtime_core"

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.15"]
+build-backend = "uv_build"
+
+[project]
+name = "floor-catalog"
+version = "0.4.0"
+description = "Multi-tenant floor catalog and static plan publishing API"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "modular-api-core>=0.4,<0.5",
+    "modular-auth-core>=0.4,<0.5",
+    "modular-base-core>=0.4,<0.5",
+    "modular-domain-core>=0.4,<0.5",
+    "modular-network-core>=0.4,<0.5",
+    "modular-storage-core[postgres]>=0.4,<0.5",
+    "modular-app-dependencies>=0.4,<0.5",
+    "httpx>=0.28,<1",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "pydantic>=2.10,<3",
+    "alembic>=1.14,<2",
+    "SQLAlchemy[asyncio]>=2.0.38,<2.1",
+]
+
+[project.scripts]
+floor-catalog = "floor_catalog.cli:main"
+
+[dependency-groups]
+dev = ["modular-testing-core>=0.4,<0.5"]
