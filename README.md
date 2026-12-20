@@ -1,5 +1,9 @@
 # Python Modular Architecture
 
+[![Python packages](https://github.com/bardouei/Python-architecture-modular/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/bardouei/Python-architecture-modular/actions/workflows/check.yml)
+
+[Contributing](CONTRIBUTING.md) · [Change log](CHANGELOG.md)
+
 Build a Python 3.12+ application from 23 independently installable libraries. Start with a single domain contract, add persistence and HTTP as needed, or use the machine learning packages on their own. Each library has its own manifest, typed source, tests and runnable guide.
 
 The [Floor Catalog API](services/floor_catalog/README.md) is a separate reference service. None of the libraries import the service or the examples.
